@@ -1,55 +1,107 @@
 # memy-skills
 
-Bộ skill Claude Code cho kênh TikTok Mẹ Mỹ Mét Rưỡi:
+Bộ skill Claude Code cho kênh TikTok **Mẹ Mỹ Mét Rưỡi**: từ ý tưởng trong Google Sheet tới bản nháp CapCut.
 
-| Skill | Việc |
-|---|---|
-| `memy-planning` | Đưa ý tưởng `Yxxx` từ tab *Kho ý tưởng* sang tab *Kế hoạch* của Google Sheet content |
-| `memy-filter-resources` | Gắn mã ý tưởng `Yxxx` / `COMMON` cho clip, ảnh trong `raw-resources/` |
-| `memy-editor` | Dựng bản nháp CapCut cho một ý tưởng `Yxxx` theo rule dựng video của kênh |
+| Skill | Việc | Gọi thế nào |
+|---|---|---|
+| `memy-planning` | Đưa ý tưởng `Yxxx` từ tab *Kho ý tưởng* sang tab *Kế hoạch* của Google Sheet content | `/memy-planning Y011` |
+| `memy-filter-resources` | Gắn mã ý tưởng `Yxxx` / `COMMON` cho clip, ảnh trong `raw-resources/` | `/memy-filter-resources Y011 Y014` |
+| `memy-editor` | Dựng bản nháp CapCut cho một ý tưởng `Yxxx` theo rule dựng video của kênh | `/memy-editor Y014` |
 
-## Cài đặt
+Thứ tự dùng cho một video: **planning → filter-resources → editor**.
 
-**Cài global** (một lần cho cả máy, skill nằm ở `~/.claude/skills/`, dùng được ở mọi thư mục):
+## 1. Chuẩn bị máy
+
+- macOS, `python3`, `ffmpeg`, Node.js (để chạy `npx`).
+- **Claude Code** đã đăng nhập.
+- **CapCut desktop** (memy-editor ghi bản nháp vào `~/Movies/CapCut/User Data/Projects/com.lveditor.draft/`).
+- **reelcrew** để chép lời voice/clip (memy-filter-resources, memy-editor).
+- **Claude in Chrome**, đăng nhập Google có quyền sửa sheet content (memy-planning ghi sheet qua trình duyệt).
+- **Thư mục project kênh** đã có trên máy, gồm `CLAUDE.md`, `rule-edit-video-capcut.md`, `rule-viet-kich-ban-tiktok.md`,
+  các thư mục video mẫu (`*/work/`), `raw-resources/`, `shared-resources/`. Skill đọc rule và chép script mẫu từ đây.
+
+## 2. Cài skill
+
+Có hai kiểu, chọn một.
+
+**a) Cài global** — một lần cho cả máy, skill nằm ở `~/.claude/skills/`:
 
 ```bash
 npx skills add vinh19410/memy-skills -g -a claude-code -y
 ```
 
-**Hoặc cài trong project** (skill nằm ở `.claude/skills/` của project) — chạy trong thư mục project của kênh:
+**b) Cài trong project** — skill nằm ở `.claude/skills/` của project. Chạy trong thư mục project kênh:
 
 ```bash
-npx skills add vinh19410/memy-skills
+cd <thư mục project kênh>
+npx skills add vinh19410/memy-skills -a claude-code -y
 ```
 
-Cài kiểu nào thì vẫn mở Claude Code **trong thư mục project kênh** (nơi có `rule-edit-video-capcut.md`):
-script tìm project từ thư mục đang chạy. Muốn chạy ở nơi khác thì đặt biến `MEMY_PROJECT_DIR` (xem dưới).
-
-Chỉ cài một skill:
+Chỉ cài một skill thì thêm `--skill <tên>`, vd.:
 
 ```bash
-npx skills add vinh19410/memy-skills --skill memy-editor
+npx skills add vinh19410/memy-skills -g -a claude-code -y --skill memy-editor
 ```
 
-Cập nhật bản mới (thêm `-g` nếu đã cài global):
+Kiểm tra đã cài:
 
 ```bash
-npx skills update
+npx skills list -g
 ```
 
-## Cấu hình mỗi máy
+(bỏ `-g` nếu cài trong project). Trong Claude Code gõ `/memy` sẽ thấy 3 skill gợi ý.
 
-Script đọc Google Sheet content qua biến môi trường `MEMY_SHEET_ID` (ID nằm giữa `/d/` và `/edit` trong link sheet).
-Thêm vào `~/.zshrc`:
+## 3. Cấu hình biến môi trường
+
+Thêm vào `~/.zshrc`, rồi mở terminal mới (hoặc `source ~/.zshrc`):
 
 ```bash
-export MEMY_SHEET_ID="<ID Google Sheet Content Management>"
-# tuỳ chọn: thư mục project kênh, khi không chạy Claude Code ngay trong đó
-export MEMY_PROJECT_DIR="$HOME/Documents/project/capcut/me-my-met-ruoi-tiktok"
+# bắt buộc: ID Google Sheet Content Management (đoạn giữa /d/ và /edit trong link sheet)
+export MEMY_SHEET_ID="<ID sheet>"
+# tuỳ chọn: đường dẫn thư mục project kênh, dùng khi KHÔNG mở Claude Code ngay trong thư mục đó
+export MEMY_PROJECT_DIR="$HOME/<đường dẫn tới project kênh>"
 ```
 
-## Cần có trong project
+Script tìm project kênh theo thứ tự: `MEMY_PROJECT_DIR` → thư mục đang mở Claude Code (hoặc thư mục cha của nó)
+có `rule-edit-video-capcut.md` → nơi đặt skill (khi cài trong project).
 
-Skill dựa vào các file của project kênh: `CLAUDE.md`, `rule-edit-video-capcut.md`, `rule-viet-kich-ban-tiktok.md`,
-các thư mục video mẫu (`*/work/`), `raw-resources/`, `shared-resources/`.
-Máy cần macOS, python3, ffmpeg, CapCut desktop và reelcrew (chép lời).
+## 4. Dùng
+
+Mở Claude Code **trong thư mục project kênh**:
+
+```bash
+cd <thư mục project kênh>
+claude
+```
+
+Rồi gọi skill bằng lệnh `/` hoặc nói tự nhiên:
+
+1. **Lên kế hoạch** — `/memy-planning Y011` hoặc "đưa Y011 vào kế hoạch".
+   Skill dựng dòng mới (mã bài `Bxxx`, kênh, cross-promo) rồi ghi vào tab *Kế hoạch* qua Chrome.
+2. **Lọc resource** — chép clip/ảnh từ điện thoại vào `raw-resources/`, rồi `/memy-filter-resources Y011 Y014`.
+   Skill xem từng file, đề xuất mã, **xem trước** rồi mới đổi tên (hoàn tác được bằng `--undo`).
+3. **Dựng video** — `/memy-editor Y014`. Nên nói luôn dạng và định dạng, vd.:
+   `/memy-editor Y014 --kind sharing --format talk`
+   - `--kind`: `sharing` · `review` · `daily` · `interacting`
+   - `--format`: `voiceover` (voice thu riêng + B-roll) · `talk` (ghép take mẹ nói trước camera) · `novoice` (tiếng thật + chữ)
+
+   Thiếu một trong hai thì skill sẽ hỏi lại. Skill tạo thư mục video (`script.md`, `resources/`, `work/`),
+   dựng bản nháp CapCut, tự soát chữ đè/hình–lời rồi đưa bạn duyệt.
+   **Đóng CapCut trước khi skill ghi bản nháp**; xong mở CapCut làm nốt phần tay (nhạc nền, xem lại, xuất).
+
+## 5. Cập nhật, gỡ
+
+```bash
+npx skills update -g          # cập nhật bản global (bỏ -g nếu cài trong project)
+npx skills remove -g memy-editor memy-filter-resources memy-planning   # gỡ
+```
+
+## 6. Lỗi thường gặp
+
+| Thông báo | Cách sửa |
+|---|---|
+| `chưa đặt biến môi trường MEMY_SHEET_ID` | Làm mục 3, mở terminal mới rồi mở lại Claude Code |
+| `không thấy rule-edit-video-capcut.md ở …` | Mở Claude Code trong thư mục project kênh, hoặc đặt `MEMY_PROJECT_DIR` |
+| Không đọc được sheet | Sheet phải cho phép xem bằng link (script tải bản CSV); kiểm tra lại ID |
+| Gõ `/memy` không thấy skill | Chạy `npx skills list -g` xem đã cài chưa; khởi động lại Claude Code |
+| Bản nháp không hiện / bị mất chỉnh sửa | CapCut đang mở khi skill ghi — đóng CapCut rồi chạy lại bước dựng |
