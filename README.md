@@ -10,6 +10,25 @@ Bộ skill Claude Code cho kênh TikTok **Mẹ Mỹ Mét Rưỡi**: từ ý tư�
 
 Thứ tự dùng cho một video: **planning → filter-resources → editor**.
 
+## Rule của kênh
+
+Thư mục [`rules/`](rules/) chứa bản sao các rule mà skill làm theo:
+
+| File | Nội dung |
+|---|---|
+| [`rule-edit-video-capcut.md`](rules/rule-edit-video-capcut.md) | Dựng video: định dạng, cắt voice, chữ, âm thanh, màu, ảnh bìa, checklist xuất |
+| [`rule-viet-kich-ban-tiktok.md`](rules/rule-viet-kich-ban-tiktok.md) | Viết kịch bản: 4 dạng content, tỉ lệ đăng, gắn giỏ, nguồn ý tưởng |
+| [`rule-thiet-ke-anh-cuon-tiktok.md`](rules/rule-thiet-ke-anh-cuon-tiktok.md) | Thiết kế ảnh cuộn TikTok 3:4 bằng Canva và AI |
+
+Skill đọc rule ở **thư mục gốc của project kênh**, không đọc trong repo này. Máy mới chưa có rule thì chép vào project:
+
+```bash
+git clone https://github.com/vinh19410/memy-skills /tmp/memy-skills
+cp /tmp/memy-skills/rules/rule-*.md <thư mục project kênh>/
+```
+
+Bản gốc nằm trong project kênh; sửa rule ở đó rồi chép lại vào `rules/` của repo.
+
 ## 1. Chuẩn bị máy
 
 - macOS, `python3`, `ffmpeg`, Node.js (để chạy `npx`).
