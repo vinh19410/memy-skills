@@ -7,6 +7,8 @@ argument-hint: "<mã ý tưởng, vd. Y011 Y013> [--format ...] [--channels ...]
 
 # Memy Planning
 
+> `<skill-dir>` = thư mục của skill này (dòng *Base directory* khi skill được nạp): `.claude/skills/<tên>` nếu cài trong project, `~/.claude/skills/<tên>` nếu cài global. Luôn chạy lệnh từ thư mục project kênh (nơi có `rule-edit-video-capcut.md`).
+
 Lấy một ý tưởng trong tab **Kho ý tưởng** của file
 **Content Management** (Google Sheet, ID đặt trong biến môi trường `MEMY_SHEET_ID`)
 và tạo (các) dòng bài gốc ở tab **Kế hoạch**, đúng quy trình trong tab *Hướng dẫn* của file.
@@ -15,7 +17,7 @@ Người dùng là chủ kênh; trả lời bằng tiếng Việt.
 
 ## Cách làm
 
-1. **Dựng dòng**: `python3 .claude/skills/memy-planning/scripts/plan-idea.py <mã> [<mã>…]` (nhận `Y011`, `y11`, `11`,
+1. **Dựng dòng**: `python3 <skill-dir>/scripts/plan-idea.py <mã> [<mã>…]` (nhận `Y011`, `y11`, `11`,
    `"Y011, Y013"`). Nhiều mã → **một khối dán**, mã bài nối tiếp; mã trùng/không có in `BỎ QUA …` (báo người dùng).
    Soát **Định dạng** đoán (có "Ảnh 1…" → carousel, Daily life → vlog, còn lại → video nói trực tiếp); không hợp
    nội dung (vd. review quay cảnh dùng thật → `Video vlog`) thì chạy lại với `--format "<giá trị>"`.

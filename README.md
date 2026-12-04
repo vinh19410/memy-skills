@@ -10,11 +10,20 @@ Bộ skill Claude Code cho kênh TikTok Mẹ Mỹ Mét Rưỡi:
 
 ## Cài đặt
 
-Chạy trong thư mục project của kênh:
+**Cài global** (một lần cho cả máy, skill nằm ở `~/.claude/skills/`, dùng được ở mọi thư mục):
+
+```bash
+npx skills add vinh19410/memy-skills -g -a claude-code -y
+```
+
+**Hoặc cài trong project** (skill nằm ở `.claude/skills/` của project) — chạy trong thư mục project của kênh:
 
 ```bash
 npx skills add vinh19410/memy-skills
 ```
+
+Cài kiểu nào thì vẫn mở Claude Code **trong thư mục project kênh** (nơi có `rule-edit-video-capcut.md`):
+script tìm project từ thư mục đang chạy. Muốn chạy ở nơi khác thì đặt biến `MEMY_PROJECT_DIR` (xem dưới).
 
 Chỉ cài một skill:
 
@@ -22,7 +31,7 @@ Chỉ cài một skill:
 npx skills add vinh19410/memy-skills --skill memy-editor
 ```
 
-Cập nhật bản mới:
+Cập nhật bản mới (thêm `-g` nếu đã cài global):
 
 ```bash
 npx skills update
@@ -35,6 +44,8 @@ Thêm vào `~/.zshrc`:
 
 ```bash
 export MEMY_SHEET_ID="<ID Google Sheet Content Management>"
+# tuỳ chọn: thư mục project kênh, khi không chạy Claude Code ngay trong đó
+export MEMY_PROJECT_DIR="$HOME/Documents/project/capcut/me-my-met-ruoi-tiktok"
 ```
 
 ## Cần có trong project

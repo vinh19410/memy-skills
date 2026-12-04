@@ -42,7 +42,24 @@ def sheet_id() -> str:
         sys.exit("LỖI: chưa đặt biến môi trường MEMY_SHEET_ID (ID Google Sheet Content Management).")
     return SPREADSHEET_ID
 IDEAS = "Kho ý tưởng"
-ROOT = Path(__file__).resolve().parents[4]  # .claude/skills/memy-editor/scripts -> project
+RULE_FILE = "rule-edit-video-capcut.md"  # đánh dấu thư mục project kênh
+
+
+def find_root() -> Path:
+    """Thư mục project kênh: biến MEMY_PROJECT_DIR, rồi thư mục hiện tại (hoặc cha của nó) có RULE_FILE,
+    rồi vị trí skill khi cài trong project (.claude/skills/memy-editor/scripts). Cài global thì skill nằm ở
+    ~/.claude/skills nên phải dựa vào thư mục đang chạy."""
+    env = os.environ.get("MEMY_PROJECT_DIR")
+    if env:
+        return Path(env).expanduser().resolve()
+    cwd = Path.cwd().resolve()
+    for d in [cwd, *cwd.parents, Path(__file__).resolve().parents[4]]:
+        if (d / RULE_FILE).exists():
+            return d
+    return cwd
+
+
+ROOT = find_root()
 KINDS = ["sharing", "review", "daily", "interacting"]  # dạng content (rule-viet-kich-ban mục 1)
 FORMATS = {  # định dạng dựng = nguồn tiếng của video
     "voiceover": "voice thu riêng (.m4a) + B-roll tắt tiếng",
@@ -198,6 +215,9 @@ def convert_image(src: Path, dst: Path) -> None:
 
 
 def main() -> None:
+    if not (ROOT / RULE_FILE).exists():
+        sys.exit(f"LỖI: không thấy {RULE_FILE} ở {ROOT}. Chạy trong thư mục project kênh "
+                 "hoặc đặt MEMY_PROJECT_DIR.")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("code", help="mã ý tưởng, vd. Y014")
     ap.add_argument("--kind", choices=KINDS, help="dạng content (mặc định đoán từ cột Loại content)")

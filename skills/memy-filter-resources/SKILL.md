@@ -7,6 +7,8 @@ argument-hint: "<mã ý tưởng...> vd. Y011 Y013 Y014 [--dir raw-resources]"
 
 # Memy Filter Resources
 
+> `<skill-dir>` = thư mục của skill này (dòng *Base directory* khi skill được nạp): `.claude/skills/<tên>` nếu cài trong project, `~/.claude/skills/<tên>` nếu cài global. Luôn chạy lệnh từ thư mục project kênh (nơi có `rule-edit-video-capcut.md`).
+
 Người dùng đổ clip/ảnh của nhiều ý tưởng vào chung `raw-resources/`. Skill này xem từng file, so với
 outline của các ý tưởng được nêu, rồi **gắn mã vào tên file** (`IMG_8305.HEIC` → `Y011-Y014_IMG_8305.HEIC`)
 để các bước dựng sau lọc được bằng tên. Trả lời bằng tiếng Việt.
@@ -19,7 +21,7 @@ Nguồn ý tưởng: tab **Kho ý tưởng** của
 ## Cách làm
 
 1. **Khảo sát** (chỉ đọc, không đổi file):
-   `python3 .claude/skills/memy-filter-resources/scripts/survey.py <mã...> --dir raw-resources --out <thư mục tạm>/memy-filter`
+   `python3 <skill-dir>/scripts/survey.py <mã...> --dir raw-resources --out <thư mục tạm>/memy-filter`
    In metadata từng file (loại, ngày quay, thời lượng, khung, **file trùng**) và ghi `survey.json` + ảnh xem nhanh
    `sheets/<file>.jpg` (video: lưới 12 khung đánh số + giây; ảnh: bản JPG nhỏ). File đã mang mã Yxxx bị bỏ qua
    (`--all` để xem lại cả chúng); file `COMMON_…` luôn được xem lại vì có thể khớp ý tưởng mới. Video 4K dài tốn ~5–10 s mỗi file; chạy nền nếu thư mục lớn.
@@ -39,7 +41,7 @@ Nguồn ý tưởng: tab **Kho ý tưởng** của
    đồng ý gắn luôn cả lô (Yxxx + COMMON); người dùng muốn chuyển file nào từ COMMON sang mã nào thì chạy lại bước 4.
 4. **Gắn mã**: ghi `mapping.json` (`{"IMG_8305.HEIC": ["Y011", "Y014"]}`, chỉ các file đã chốt) vào thư mục khảo sát,
    chạy xem trước rồi `--apply`:
-   `python3 .claude/skills/memy-filter-resources/scripts/apply-tags.py <mapping.json> --dir raw-resources [--apply]`
+   `python3 <skill-dir>/scripts/apply-tags.py <mapping.json> --dir raw-resources [--apply]`
    Script gộp với mã đã có (`Y013.MOV` + Y014 → `Y013-Y014.MOV`); file `COMMON_…` được gắn mã Yxxx thì bỏ chữ
    COMMON (`COMMON_IMG_1.MOV` + Y015 → `Y015_IMG_1.MOV`), file đã có Yxxx thì không thêm COMMON; dừng cả lô nếu có mã sai / trùng tên,
    và ghi `raw-resources/.memy-tags-log.json`; hoàn tác lô gần nhất bằng `--undo --dir raw-resources`.
