@@ -12,10 +12,11 @@ Thứ tự dùng cho một video: **planning → filter-resources → editor**.
 
 ## Rule của kênh
 
-Thư mục [`rules/`](rules/) chứa bản sao các rule mà skill làm theo:
+Thư mục [`rules/`](rules/) chứa bản sao `CLAUDE.md` và các rule mà skill làm theo:
 
 | File | Nội dung |
 |---|---|
+| [`CLAUDE.md`](rules/CLAUDE.md) | Hướng dẫn chung của project: rule nào đọc khi nào, các bước làm một video mới, lưu ý kỹ thuật |
 | [`rule-edit-video-capcut.md`](rules/rule-edit-video-capcut.md) | Dựng video: định dạng, cắt voice, chữ, âm thanh, màu, ảnh bìa, checklist xuất |
 | [`rule-viet-kich-ban-tiktok.md`](rules/rule-viet-kich-ban-tiktok.md) | Viết kịch bản: 4 dạng content, tỉ lệ đăng, gắn giỏ, nguồn ý tưởng |
 | [`rule-thiet-ke-anh-cuon-tiktok.md`](rules/rule-thiet-ke-anh-cuon-tiktok.md) | Thiết kế ảnh cuộn TikTok 3:4 bằng Canva và AI |
@@ -24,7 +25,7 @@ Skill đọc rule ở **thư mục gốc của project kênh**, không đọc tr
 
 ```bash
 git clone https://github.com/vinh19410/memy-skills /tmp/memy-skills
-cp /tmp/memy-skills/rules/rule-*.md <thư mục project kênh>/
+cp /tmp/memy-skills/rules/*.md <thư mục project kênh>/
 ```
 
 Bản gốc nằm trong project kênh; sửa rule ở đó rồi chép lại vào `rules/` của repo.
