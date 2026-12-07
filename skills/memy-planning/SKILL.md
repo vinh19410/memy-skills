@@ -1,18 +1,18 @@
 ---
 name: memy-planning
-description: "Đưa một ý tưởng mã Yxxx từ sheet \"Kho ý tưởng\" sang sheet \"Kế hoạch\" trong Google Sheet quản lý content của kênh Mẹ Mỹ (tạo mã bài Bxxx, tách bài theo kênh, ghi cross-promo, đổi trạng thái ý tưởng) qua Claude in Chrome. Use when the user runs /memy-planning Y011 or says \"đưa Y011 vào kế hoạch\", \"lên kế hoạch cho ý tưởng Y012\". Not for writing scripts or editing videos (rule-edit-video-capcut.md) or adding new ideas to Kho ý tưởng."
-compatibility: "macOS, Python 3.9+, Claude in Chrome đã đăng nhập Google có quyền sửa sheet"
+description: "Đưa một ý tưởng mã Yxxx từ sheet \"Kho ý tưởng\" sang sheet \"Kế hoạch\" trong Google Sheet quản lý content của kênh Mẹ Mỹ (tạo mã bài Bxxx, tách bài theo kênh, ghi cross-promo, đổi trạng thái ý tưởng) qua trình duyệt agent điều khiển được (Claude in Chrome trên Claude Code, trình duyệt của Antigravity). Use when the user runs /memy-planning Y011 or says \"đưa Y011 vào kế hoạch\", \"lên kế hoạch cho ý tưởng Y012\". Not for writing scripts or editing videos (rule-edit-video-capcut.md) or adding new ideas to Kho ý tưởng."
+compatibility: "macOS, Python 3.9+, trình duyệt agent điều khiển được (Claude in Chrome / trình duyệt của Antigravity) đã đăng nhập Google có quyền sửa sheet"
 argument-hint: "<mã ý tưởng, vd. Y011 Y013> [--format ...] [--channels ...]"
 ---
 
 # Memy Planning
 
-> `<skill-dir>` = thư mục của skill này (dòng *Base directory* khi skill được nạp): `.claude/skills/<tên>` nếu cài trong project, `~/.claude/skills/<tên>` nếu cài global. Luôn chạy lệnh từ thư mục project kênh (nơi có `rule-edit-video-capcut.md`).
+> `<skill-dir>` = thư mục của skill này (dòng *Base directory* khi skill được nạp): Claude Code: `.claude/skills/<tên>` (project) hoặc `~/.claude/skills/<tên>` (global); Antigravity: `.agents/skills/<tên>` (project) hoặc `~/.gemini/config/skills/<tên>` (global). Luôn chạy lệnh từ thư mục project kênh (nơi có `rule-edit-video-capcut.md`).
 
 Lấy một ý tưởng trong tab **Kho ý tưởng** của file
 **Content Management** (Google Sheet, ID đặt trong biến môi trường `MEMY_SHEET_ID`)
 và tạo (các) dòng bài gốc ở tab **Kế hoạch**, đúng quy trình trong tab *Hướng dẫn* của file.
-Script đọc sheet và dựng sẵn dòng; **ghi bằng Claude in Chrome** (Chrome của người dùng đã đăng nhập Google).
+Script đọc sheet và dựng sẵn dòng; **ghi bằng trình duyệt agent điều khiển được** (Claude Code: Claude in Chrome; Antigravity: trình duyệt của Antigravity), đã đăng nhập Google.
 Người dùng là chủ kênh; trả lời bằng tiếng Việt.
 
 ## Cách làm
@@ -24,7 +24,9 @@ Người dùng là chủ kênh; trả lời bằng tiếng Việt.
    Người dùng nêu kênh/định dạng khi gọi thì truyền `--channels` / `--format`.
    Dòng cuối là `BROWSER_PLAN {json}`: `check_above`, `paste_at`, `paste_range`, `format_source`, `tsv`,
    `idea_status` (danh sách ô cần đổi, có thể rỗng).
-2. **Mở sheet trong Chrome** (nạp tool `mcp__claude-in-chrome__*` một lần; `tabs_context_mcp` rồi mở tab mới tới `sheet_url`).
+2. **Mở sheet trong trình duyệt** (Claude Code: nạp tool `mcp__claude-in-chrome__*` một lần, `tabs_context_mcp` rồi mở tab mới;
+   Antigravity: dùng browser agent của nó) tới `sheet_url`. Tên công cụ dưới đây (`find`, `triple_click`, `javascript_tool`) là của
+   Claude in Chrome; agent khác dùng thao tác tương đương (tìm phần tử, bấm, gõ, chạy JS trong trang).
    Đợi trang tải xong, rồi lấy ref của **Name Box** bằng `find` ("Name Box" → textbox mang địa chỉ ô, vd. `A1:B1`).
    Mỗi lần đi tới ô: `triple_click` vào **ref** đó, gõ địa chỉ kèm tên tab (vd. `'Kế hoạch'!A11`) + `\n` — tự chuyển tab.
    Không bấm Name Box theo toạ độ: trang chưa tải xong thì chữ gõ đè vào ô A1 của tab Hướng dẫn (đã xảy ra 01/12/2026;

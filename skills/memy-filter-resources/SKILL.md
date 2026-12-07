@@ -7,7 +7,7 @@ argument-hint: "<mã ý tưởng...> vd. Y011 Y013 Y014 [--dir raw-resources]"
 
 # Memy Filter Resources
 
-> `<skill-dir>` = thư mục của skill này (dòng *Base directory* khi skill được nạp): `.claude/skills/<tên>` nếu cài trong project, `~/.claude/skills/<tên>` nếu cài global. Luôn chạy lệnh từ thư mục project kênh (nơi có `rule-edit-video-capcut.md`).
+> `<skill-dir>` = thư mục của skill này (dòng *Base directory* khi skill được nạp): Claude Code: `.claude/skills/<tên>` (project) hoặc `~/.claude/skills/<tên>` (global); Antigravity: `.agents/skills/<tên>` (project) hoặc `~/.gemini/config/skills/<tên>` (global). Luôn chạy lệnh từ thư mục project kênh (nơi có `rule-edit-video-capcut.md`).
 
 Người dùng đổ clip/ảnh của nhiều ý tưởng vào chung `raw-resources/`. Skill này xem từng file, so với
 outline của các ý tưởng được nêu, rồi **gắn mã vào tên file** (`IMG_8305.HEIC` → `Y011-Y014_IMG_8305.HEIC`)
