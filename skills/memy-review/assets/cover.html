@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#222}
+.bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;object-position:{{POS}} 50%;transform:scale({{SCALE}});transform-origin:45% 0}
+.shade{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.25) 60%,rgba(0,0,0,0))}
+.txt{position:absolute;left:70px;right:150px;top:285px;text-align:center;color:#fff}
+.t{font:800 126px/1.02 "Be Vietnam Pro";letter-spacing:-1px;text-transform:uppercase;
+   text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 26px rgba(0,0,0,.45)}
+.t .y{color:#f4dd6b}
+.s{margin-top:18px;font:600 54px/1.25 "Be Vietnam Pro";text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.pill{display:inline-block;margin-top:22px;padding:10px 32px;border-radius:999px;background:#e8507e;
+      font:700 40px/1.2 "Be Vietnam Pro";box-shadow:0 6px 18px rgba(0,0,0,.25)}
+</style></head><body>
+<img class="bg" src="{{BG}}">
+<div class="shade"></div>
+<div class="txt">
+  <div class="t">{{LINE1}}<br><span class="y">{{LINE2}}</span></div>
+  <div class="s">{{SUB}}</div>
+  <div class="pill">Mẹ Mỹ Soi Kỹ</div>
+</div>
+<script>window.renderFrame=async(t)=>{await document.fonts.ready;};</script>
+</body></html>

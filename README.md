@@ -7,8 +7,9 @@ Bộ skill cho **Claude Code** và **Antigravity (AGY)** của kênh TikTok **M�
 | `memy-planning` | Đưa ý tưởng `Yxxx` từ tab *Kho ý tưởng* sang tab *Kế hoạch* của Google Sheet content | `/memy-planning Y011` |
 | `memy-filter-resources` | Gắn mã ý tưởng `Yxxx` / `COMMON` cho clip, ảnh trong `raw-resources/` | `/memy-filter-resources Y011 Y014` |
 | `memy-editor` | Dựng bản nháp CapCut cho một ý tưởng `Yxxx` theo rule dựng video của kênh | `/memy-editor Y014` |
+| `memy-review` | Video review sản phẩm kênh Mẹ Mỹ Soi Kỹ: viết kịch bản soi nhãn, rồi dựng từ giọng thu của chủ shop (reelcrew, khuôn Johnson) | `/memy-review "Review Aveeno"` |
 
-Thứ tự dùng cho một video: **planning → filter-resources → editor**.
+Thứ tự dùng cho một video: **planning → filter-resources → editor**. `memy-review` chạy riêng cho video review sản phẩm.
 
 ## Rule của kênh
 
@@ -35,7 +36,8 @@ Bản gốc nằm trong project kênh; sửa rule ở đó rồi chép lại và
 - macOS, `python3`, `ffmpeg`, Node.js (để chạy `npx`).
 - **Claude Code** hoặc **Antigravity** đã đăng nhập (dùng agent nào cũng được, hoặc cả hai).
 - **CapCut desktop** (memy-editor ghi bản nháp vào `~/Movies/CapCut/User Data/Projects/com.lveditor.draft/`).
-- **reelcrew** để chép lời voice/clip (memy-filter-resources, memy-editor).
+- **reelcrew** để chép lời voice/clip (memy-filter-resources, memy-editor); memy-review cần thêm gói `product-video`,
+  `video-script-writing` và adapter phiên âm ElevenLabs (`reelcrew transcribe setup elevenlabs`).
 - Trình duyệt agent điều khiển được, đăng nhập Google có quyền sửa sheet content (memy-planning ghi sheet qua trình duyệt):
   **Claude in Chrome** với Claude Code, trình duyệt có sẵn của Antigravity với AGY.
 - **Thư mục project kênh** đã có trên máy, gồm `CLAUDE.md`, `rule-edit-video-capcut.md`, `rule-viet-kich-ban-tiktok.md`,
@@ -81,7 +83,7 @@ Kiểm tra đã cài:
 npx skills list -g
 ```
 
-(bỏ `-g` nếu cài trong project). Claude Code: gõ `/memy` sẽ thấy 3 skill gợi ý. Antigravity: mở lại cửa sổ AGY,
+(bỏ `-g` nếu cài trong project). Claude Code: gõ `/memy` sẽ thấy 4 skill gợi ý. Antigravity: mở lại cửa sổ AGY,
 gọi skill bằng tên (vd. "dùng skill memy-editor dựng Y014") hoặc nói tự nhiên như "dựng video Y014".
 
 **Riêng Antigravity — hướng dẫn chung của project:** Claude Code đọc `CLAUDE.md`, còn Antigravity đọc `AGENTS.md`.
@@ -136,7 +138,7 @@ Rồi gọi skill bằng lệnh `/` (Claude Code), bằng tên skill hoặc nói
 
 ```bash
 npx skills update -g          # cập nhật bản global (bỏ -g nếu cài trong project)
-npx skills remove -g memy-editor memy-filter-resources memy-planning   # gỡ
+npx skills remove -g memy-editor memy-filter-resources memy-planning memy-review   # gỡ
 ```
 
 ## 6. Lỗi thường gặp

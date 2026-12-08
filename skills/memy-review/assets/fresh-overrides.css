@@ -1,0 +1,9 @@
+
+/* memy-review: photos full frame (no card), shade for legibility, notes clear of captions */
+.photo-frame { left: 0; top: 0; width: 1080px; height: 1920px; border-radius: 0; border: 0; box-shadow: none; }
+.scene-photo .shade.top, .scene-howto .shade.top, .scene-tips .shade.top { display: block;
+  background: linear-gradient(180deg, rgba(10, 25, 15, 0.35) 0%, rgba(10, 25, 15, 0) 22%, rgba(10, 25, 15, 0) 42%, rgba(10, 25, 15, 0.55) 100%); }
+.scene-howto .chips { top: 1060px; }
+.tag { top: 760px; }
+.no { top: 730px; }
+.tapes { top: 950px; }
